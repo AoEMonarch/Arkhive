@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALO // ONYX TERMINAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="green">
+
+  <!-- BOOT OVERLAY -->
+  <div id="boot-overlay">
+    <pre id="boot-text"></pre>
+    <button id="skip-boot">SKIP ▸</button>
+  </div>
+
+  <!-- SCANLINE / CRT EFFECTS -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-glyph">⌬</span> ONYX&nbsp;TERMINAL
+    </div>
+    <nav>
+      <a href="#hero" class="nav-link active">HOME</a>
+      <a href="#armory" class="nav-link">ARMORY</a>
+      <a href="#missions" class="nav-link">MISSIONS</a>
+      <a href="#intel" class="nav-link">INTEL</a>
+    </nav>
+    <div id="clock">--:--:--</div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="starfield"></canvas>
+    <div class="hero-inner">
+      <p class="kicker">// UNSC NAVAL INTELLIGENCE NODE — CLASSIFIED</p>
+      <h1 class="glitch" data-text="THE LAST STAND">THE LAST STAND</h1>
+      <p class="sub">A futuristic Halo-inspired terminal. Shield status nominal.<br>The Covenant are inbound.</p>
+      <div class="hero-btns">
+        <a href="#armory" class="btn btn-primary">ENTER ARMORY</a>
+        <button id="theme-toggle" class="btn btn-ghost">CYCLE VISOR ◈</button>
+      </div>
+    </div>
+    <div class="hero-hint">▼ SCROLL ▼</div>
+  </section>
+
+  <!-- ARMORY -->
+  <section id="armory" class="panel-section">
+    <h2 class="section-title"><span class="tag">01</span> ARMORY LOADOUT</h2>
+    <p class="section-sub">Select a weapon. Read the dossier.</p>
+    <div class="weapon-grid">
+      <button class="weapon-card" data-weapon="ma5b">
+        <span class="w-icon">⌖</span><span class="w-name">MA5B ASSAULT RIFLE</span><span class="w-class">UNSC STANDARD ISSUE</span>
+      </button>
+      <button class="weapon-card" data-weapon="br">
+        <span class="w-icon">✦</span><span class="w-name">BR55 BATTLE RIFLE</span><span class="w-class">COVENANT PRECISION</span>
+      </button>
+      <button class="weapon-card" data-weapon="rocket">
+        <span class="w-icon">➤</span><span class="w-name">M41 SSR LAUNCHER</span><span class="w-class">HEAVY ORDNANCE</span>
+      </button>
+      <button class="weapon-card" data-weapon="sentinel">
+        <span class="w-icon">◬</span><span class="w-name">SENTINEL BEAM</span><span class="w-class">FORERUNNER TECH</span>
+      </button>
+    </div>
+    <div id="weapon-dossier" class="dossier hidden">
+      <h3 id="dossier-title"></h3>
+      <p id="dossier-desc"></p>
+      <div class="stat-row"><span>DAMAGE</span><div class="bar"><i id="bar-dmg"></i></div></div>
+      <div class="stat-row"><span>RANGE</span><div class="bar"><i id="bar-rng"></i></div></div>
+      <div class="stat-row"><span>ROF</span><div class="bar"><i id="bar-rof"></i></div></div>
+    </div>
+  </section>
+
+  <!-- MISSIONS -->
+  <section id="missions" class="panel-section">
+    <h2 class="section-title"><span class="tag">02</span> ACTIVE MISSION LOG</h2>
+    <p class="section-sub">Live feed from the outer colonies.</p>
+    <div class="mission-list">
+      <article class="mission-card">
+        <header><span class="m-code">OP: HALF ANCHOR</span><span class="m-status status-active">ACTIVE</span></header>
+        <p>Hold the line at the Anchor 9 facility. Recover the AI fragment before glassing completes.</p>
+      </article>
+      <article class="mission-card">
+        <header><span class="m-code">OP: NEW MONACO</span><span class="m-status status-active">ACTIVE</span></header>
+        <p>Deny the Covenant air superiority. Sabotage CCS-class battlecruiser engines from within.</p>
+      </article>
+      <article class="mission-card">
+        <header><span class="m-code">OP: ARBRE AERIE</span><span class="m-status status-pending">QUEUED</span></header>
+        <p>Long-range reconnaissance of the gas giant rings. Locate Forerunner index signatures.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- INTEL -->
+  <section id="intel" class="panel-section">
+    <h2 class="section-title"><span class="tag">03</span> SHIELD &amp; SYSTEMS INTEL</h2>
+    <div class="stat-grid">
+      <div class="stat-box"><span class="s-label">SHIELDS</span><span class="s-value" id="shields-val">100%</span><div class="bar big"><i id="shield-bar"></i></div></div>
+      <div class="stat-box"><span class="s-label">OPERATIVES</span><span class="s-value">2,847</span><div class="bar big"><i style="width:63%"></i></div></div>
+      <div class="stat-box"><span class="s-label">SYSTEMS NOMINAL</span><span class="s-value" id="systems-val">--%</span><div class="bar big"><i id="systems-bar"></i></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>⌬ ONYX TERMINAL v2.4 — UEG ENCRYPTED CHANNEL // "SIC SEMPER TYRANNIS" //</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
