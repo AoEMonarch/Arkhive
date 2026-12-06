@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARKHIVE — Build a civilisation. Keep it alive.</title>
+<meta name="description" content="ARKHIVE is a sci-fi colony survival and management game. Every colonist is an individual. Every system is connected. Keep your civilisation alive.">
+<meta property="og:title" content="ARKHIVE">
+<meta property="og:description" content="A sci-fi colony survival & management game. Build a civilisation. Keep it alive.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arkhive.cc">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>⬡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══ TOP STATUS BAR ═══ -->
+<div class="status-bar" id="statusBar">
+  <div class="status-inner">
+    <span class="sb-item"><span class="sb-label">POP</span> <span class="sb-val" data-count="12">0</span></span>
+    <span class="sb-item"><span class="sb-label">FOOD</span> <span class="sb-val ok">▲</span></span>
+    <span class="sb-item"><span class="sb-label">WATER</span> <span class="sb-val ok">▲</span></span>
+    <span class="sb-item"><span class="sb-label">O₂</span> <span class="sb-val warn">▼</span></span>
+    <span class="sb-item"><span class="sb-label">POWER</span> <span class="sb-val ok">▲</span></span>
+    <span class="sb-item"><span class="sb-label">MORALE</span> <span class="sb-val">74%</span></span>
+    <span class="sb-item sb-sol"><span class="sb-label">SOL</span> <span class="sb-val" id="solCounter">0000</span></span>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">⬡ ARKHIVE</a>
+    <div class="nav-links">
+      <a href="#concept">Concept</a>
+      <a href="#colonists">Colonists</a>
+      <a href="#colony">The Colony</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#follow" class="nav-cta">Follow Development</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero" id="top">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-scanline"></div>
+  <div class="hero-content">
+    <div class="hero-tag mono">HUMAN-PRESERVATION INITIATIVE // FILE 001 — DECLASSIFIED</div>
+    <h1 class="hero-title">ARK<span>HIVE</span></h1>
+    <p class="hero-sub mono" id="typeline">&gt; </p>
+    <p class="hero-desc">
+      A sci-fi colony survival &amp; management game where the colony begins after catastrophe —
+      and every survivor is an individual with a name, a need, a skill and a soul.
+      Not a building simulator. A <strong>living civilisation</strong>.
+    </p>
+    <div class="hero-actions">
+      <a href="#concept" class="btn btn-primary">ENTER THE ARCHIVE</a>
+      <a href="#follow" class="btn btn-ghost">FOLLOW DEVELOPMENT</a>
+    </div>
+  </div>
+  <div class="hero-scroll mono">▼ SCROLL ▼</div>
+</header>
+
+<!-- ═══ CORE CONCEPT ═══ -->
+<section class="section" id="concept">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num mono">01</span>
+      <h2>THE CONCEPT</h2>
+      <p class="section-sub mono">BUILD A CIVILISATION. KEEP IT ALIVE.</p>
+    </div>
+
+    <div class="concept-lede reveal">
+      <p>
+        The colony begins with a small population and limited resources. Food. Water. Oxygen.
+        Electricity. Shelter. Medicine. As it grows, the player introduces specialised jobs,
+        production chains, research and automation.
+      </p>
+      <p class="accent">
+        But ARKHIVE is not simply a building simulator. Its defining feature is its population —
+        the player must balance the needs of the <em>individual</em> against the needs of the
+        <em>colony as a whole</em>.
+      </p>
+    </div>
+
+    <div class="pillars reveal">
+      <div class="pillar">
+        <div class="pillar-icon">⬡</div>
+        <h3>Individual Colonists</h3>
+        <p>People, not workers. Personalities, abilities and needs shape how the colony functions.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">◉</div>
+        <h3>Survival Systems</h3>
+        <p>Food, water, oxygen, electricity, health and infrastructure — all interconnected.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">⛓</div>
+        <h3>Production &amp; Automation</h3>
+        <p>Buildings with real inputs and outputs. Ever more sophisticated production chains.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">▦</div>
+        <h3>Colony Construction</h3>
+        <p>A 3D isometric settlement designed, organised and expanded by the player.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">✦</div>
+        <h3>Emergent Storytelling</h3>
+        <p>Incidents, personalities and failures create memorable stories — no scripting required.</p>
+      </div>
+    </div>
+
+    <div class="dilemma reveal">
+      <div class="dilemma-item mono">A power failure interrupts oxygen production.</div>
+      <div class="dilemma-item mono">A skilled engineer falls ill — infrastructure goes unmaintained.</div>
+      <div class="dilemma-item mono">Sufficient food, but not enough workers to distribute it.</div>
+      <div class="dilemma-item mono danger">Every decision has a human cost.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COLONISTS ═══ -->
+<section class="section section-alt" id="colonists">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num mono">02</span>
+      <h2>THE POPULATION</h2>
+      <p class="section-sub mono">EVERY COLONIST IS AN INDIVIDUAL</p>
+    </div>
+
+    <div class="two-col">
+      <div class="reveal">
+        <h3 class="col-title">What each colonist carries</h3>
+        <ul class="spec-list">
+          <li><span class="mono">NAME &amp; IDENTITY</span> — a biography, a past, a reason for being here</li>
+          <li><span class="mono">NEEDS</span> — hunger, hydration, rest, social interaction, recreation</li>
+          <li><span class="mono">SKILLS</span> — professional abilities that make them irreplaceable (or replaceable)</li>
+          <li><span class="mono">PERSONALITY</span> — traits that change how they behave under pressure</li>
+          <li><span class="mono">HEALTH &amp; MORALE</span> — physical condition and psychological wellbeing</li>
+          <li><span class="mono">RELATIONSHIPS</span> — friendships, conflicts, social connections</li>
+        </ul>
+
+        <h3 class="col-title">Personality traits</h3>
+        <p class="col-text">Traits create meaningful differences without drowning you in complexity:</p>
+        <div class="trait-grid" id="traitGrid">
+          <span class="trait">HARDWORKING</span><span class="trait">LAZY</span>
+          <span class="trait">SOCIABLE</span><span class="trait">INTROVERTED</span>
+          <span class="trait">RESILIENT</span><span class="trait">ANXIOUS</span>
+          <span class="trait">CURIOUS</span><span class="trait">FRUGAL</span>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="terminal">
+          <div class="terminal-bar mono"><span class="dot"></span><span class="dot"></span><span class="dot"></span> COLONIST RECORD</div>
+          <div class="terminal-body mono" id="colonistTerminal">
+            <div class="t-line">&gt; ARCHIVE QUERY: RANDOM COLONIST_</div>
+          </div>
+          <button class="btn btn-ghost btn-small" id="rollColonist">↻ QUERY ANOTHER COLONIST</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="col-title reveal">Initial professions</h3>
+    <div class="jobs-grid reveal">
+      <div class="job"><h4>ENGINEER</h4><p>Construction, infrastructure &amp; structural repair</p></div>
+      <div class="job"><h4>TECHNICIAN</h4><p>Power systems, machinery &amp; equipment maintenance</p></div>
+      <div class="job"><h4>BOTANIST</h4><p>Crop production &amp; hydroponics management</p></div>
+      <div class="job"><h4>MEDIC</h4><p>Injuries, illnesses &amp; medical emergencies</p></div>
+      <div class="job"><h4>SCIENTIST</h4><p>Research, discovery &amp; technological development</p></div>
+      <div class="job"><h4>LOGISTICS</h4><p>Transporting resources &amp; supplying buildings</p></div>
+      <div class="job"><h4>GENERALIST</h4><p>The flexible workforce — whatever the colony needs</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE COLONY ═══ -->
+<section class="section" id="colony">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num mono">03</span>
+      <h2>THE COLONY</h2>
+      <p class="section-sub mono">INTERCONNECTED SYSTEMS. FRAGILE BALANCE.</p>
+    </div>
+
+    <div class="loop-strip reveal">
+      <div class="loop-stage mono"><b>01</b>OBSERVE</div><span class="loop-arrow">→</span>
+      <div class="loop-stage mono"><b>02</b>DECIDE</div><span class="loop-arrow">→</span>
+      <div class="loop-stage mono"><b>03</b>BUILD</div><span class="loop-arrow">→</span>
+      <div class="loop-stage mono"><b>04</b>PRODUCE</div><span class="loop-arrow">→</span>
+      <div class="loop-stage mono"><b>05</b>SURVIVE</div>
+    </div>
+
+    <div class="three-col">
+      <div class="sys-card reveal">
+        <h3 class="col-title">LIFE SUPPORT</h3>
+        <p class="col-text">Oxygen, water, food. Shortages escalate fast — a water crisis can become catastrophic within sols.</p>
+      </div>
+      <div class="sys-card reveal">
+        <h3 class="col-title">ENERGY</h3>
+        <p class="col-text">Electricity and fuel. Every generator failure ripples through every other system.</p>
+      </div>
+      <div class="sys-card reveal">
+        <h3 class="col-title">RAW MATERIALS</h3>
+        <p class="col-text">Scrap, ore, polymers, biomass. The stock that feeds construction and production chains.</p>
+      </div>
+    </div>
+
+    <h3 class="col-title reveal">Emergency incidents</h3>
+    <div class="table-wrap reveal">
+      <table class="incidents">
+        <thead><tr><th>INCIDENT</th><th>CAUSE</th><th>RESPONSE</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">POWER FAILURE</td><td>Generator malfunction or overload</td><td>Repair, shed load, ration batteries</td></tr>
+          <tr><td class="mono">OXYGEN LEAK</td><td>Infrastructure damage</td><td>Isolate the area and repair</td></tr>
+          <tr><td class="mono">CROP FAILURE</td><td>Insufficient resources or equipment failure</td><td>Restore production, draw on stores</td></tr>
+          <tr><td class="mono">ILLNESS OUTBREAK</td><td>Poor sanitation or contagion</td><td>Treat patients, improve sanitation</td></tr>
+          <tr><td class="mono">EQUIPMENT BREAKDOWN</td><td>Wear and neglect</td><td>Assign technicians, provide parts</td></tr>
+          <tr><td class="mono">RESOURCE SHORTAGE</td><td>Consumption exceeds production</td><td>Increase output or reduce demand</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="premise reveal">
+      <p class="mono premise-label">// SETTING</p>
+      <p>
+        The ARKHIVE is a human-preservation initiative designed to safeguard humanity, its knowledge
+        and its technology. The colony begins after a catastrophe — and the exact history of that disaster
+        is discovered by the player through recovered documents, research, colonist biographies, exploration
+        missions and archive entries. The ARKHIVE itself becomes a character: humanity's attempt to preserve itself.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ROADMAP ═══ -->
+<section class="section section-alt" id="roadmap">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num mono">04</span>
+      <h2>DEVELOPMENT ROADMAP</h2>
+      <p class="section-sub mono">SYSTEMS FIRST. LAYERS, NOT SIMULTANEITY.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="phase reveal">
+        <div class="phase-node"></div>
+        <div class="phase-body">
+          <span class="phase-tag mono">PHASE 0</span>
+          <h3>Pre-production</h3>
+          <p>Concept finalised, MVP feature list defined, engine selected, simulation architecture established.</p>
+          <span class="phase-milestone mono">▸ MILESTONE: DEVELOPMENT SPECIFICATION &amp; TECHNICAL FOUNDATION</span>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-node"></div>
+        <div class="phase-body">
+          <span class="phase-tag mono">PHASE 1</span>
+          <h3>Greybox Prototype</h3>
+          <p>Isometric camera, grid terrain, building placement, colonist movement, pause &amp; speed controls.</p>
+          <span class="phase-milestone mono">▸ MILESTONE: FUNCTIONAL MAP WITH MOVABLE COLONISTS</span>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-node"></div>
+        <div class="phase-body">
+          <span class="phase-tag mono">PHASE 2</span>
+          <h3>Survival Simulation</h3>
+          <p>Needs, food, water, oxygen, electricity, health, shortage warnings.</p>
+          <span class="phase-milestone mono">▸ MILESTONE: COLONISTS CAN SURVIVE — OR DIE</span>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-node"></div>
+        <div class="phase-body">
+          <span class="phase-tag mono">PHASE 3</span>
+          <h3>Jobs &amp; Production</h3>
+          <p>Professions, skills, staffing limits, hauling, production recipes, building operating states.</p>
+          <span class="phase-milestone mono">▸ MILESTONE: COLONISTS WORK INDEPENDENTLY</span>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-node"></div>
+        <div class="phase-body">
+          <span class="phase-tag mono">PHASE 4</span>
+          <h3>Vertical Slice</h3>
+          <p>One compact map, 8–12 colonists, 8–10 building types, a meaningful crisis. ~20–30 minutes of polished play.</p>
+          <span class="phase-milestone mono">▸ MILESTONE: THE GAME, DEMONSTRATED</span>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-node"></div>
+        <div class="phase-body">
+          <span class="phase-tag mono">PHASE 5–6</span>
+          <h3>Alpha &amp; Beta</h3>
+          <p>Personality traits, morale, research, save/load, balance, performance, tutorials, bug fixing.</p>
+          <span class="phase-milestone mono">▸ MILESTONE: FEATURE-COMPLETE, STABLE, PLAYABLE END-TO-END</span>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-node final"></div>
+        <div class="phase-body">
+          <span class="phase-tag mono">PHASE 7</span>
+          <h3>Release</h3>
+          <p>Final QA, store page, trailer, release build. Post-release support and patching.</p>
+          <span class="phase-milestone mono">▸ MILESTONE: ARKHIVE IS READY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOLLOW / FOOTER ═══ -->
+<section class="section follow" id="follow">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num mono">05</span>
+      <h2>FOLLOW THE ARCHIVE</h2>
+      <p class="section-sub mono">THE COLONY IS NOT YET BUILT. IT WILL BE.</p>
+    </div>
+    <div class="follow-links reveal">
+      <a class="follow-card" href="https://github.com/" target="_blank" rel="noopener">
+        <span class="follow-icon">⌥</span>
+        <h3>GITHUB</h3>
+        <p>Follow development and project updates</p>
+      </a>
+      <a class="follow-card" href="#" id="newsletterLink">
+        <span class="follow-icon">✉</span>
+        <h3>DEV LOG</h3>
+        <p>Development journal — coming soon</p>
+      </a>
+      <a class="follow-card" href="#top">
+        <span class="follow-icon">◈</span>
+        <h3>PRESS KIT</h3>
+        <p>Assets and media — coming soon</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="mono">ARKHIVE — GAME DESIGN DOCUMENT v1.0</div>
+    <div class="mono footer-dim">BUILD A CIVILISATION. KEEP IT ALIVE.</div>
+    <div class="mono footer-dim">© 2026 ARKHIVE — <a href="https://arkhive.cc">arkhive.cc</a></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
