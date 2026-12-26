@@ -1,357 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="home">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARKHIVE — Build a civilisation. Keep it alive.</title>
-<meta name="description" content="ARKHIVE is a sci-fi colony survival and management game. Every colonist is an individual. Every system is connected. Keep your civilisation alive.">
-<meta property="og:title" content="ARKHIVE">
-<meta property="og:description" content="A sci-fi colony survival & management game. Build a civilisation. Keep it alive.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://arkhive.cc">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>⬡</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKHIVE: a colony survival game on Mars</title>
+<meta name="description" content="Eight survivors land on Mars in a drop pod. Keep them breathing, then build them a city. A 3D colony survival game for Windows, in development.">
+<link rel="canonical" href="https://arkhive.cc/">
+<meta name="theme-color" content="#1a100a">
+<meta property="og:type" content="website"><meta property="og:title" content="ARKHIVE: a colony survival game on Mars">
+<meta property="og:description" content="Eight survivors land on Mars in a drop pod. Keep them breathing, then build them a city. A 3D colony survival game for Windows, in development."><meta property="og:url" content="https://arkhive.cc/">
+<meta property="og:image" content="https://arkhive.cc/img/title-dusk-1920.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="./">ARKHIVE</a><nav aria-label="Main"><a href="game.html">The game</a><a href="buildings.html">Buildings</a><a href="screenshots.html">Screenshots</a><a href="download.html">Download</a></nav><div class="clock" aria-hidden="true"><small id="sol">Sol 1</small><span id="clock">06:00</span></div></header>
+<main id="main">
 
-<!-- ═══ TOP STATUS BAR ═══ -->
-<div class="status-bar" id="statusBar">
-  <div class="status-inner">
-    <span class="sb-item"><span class="sb-label">POP</span> <span class="sb-val" data-count="12">0</span></span>
-    <span class="sb-item"><span class="sb-label">FOOD</span> <span class="sb-val ok">▲</span></span>
-    <span class="sb-item"><span class="sb-label">WATER</span> <span class="sb-val ok">▲</span></span>
-    <span class="sb-item"><span class="sb-label">O₂</span> <span class="sb-val warn">▼</span></span>
-    <span class="sb-item"><span class="sb-label">POWER</span> <span class="sb-val ok">▲</span></span>
-    <span class="sb-item"><span class="sb-label">MORALE</span> <span class="sb-val">74%</span></span>
-    <span class="sb-item sb-sol"><span class="sb-label">SOL</span> <span class="sb-val" id="solCounter">0000</span></span>
-  </div>
-</div>
+<section class="title" data-time="6"><div class="views" aria-hidden="true"><img src="img/title-day-1920.jpg" srcset="img/title-day-960.jpg 960w, img/title-day-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt=""><img src="img/title-dusk-1920.jpg" srcset="img/title-dusk-960.jpg 960w, img/title-dusk-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="" loading=lazy><img src="img/title-base-1920.jpg" srcset="img/title-base-960.jpg 960w, img/title-base-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="" loading=lazy></div>
+<div><h1>ARKHIVE</h1><p class="lead">Eight survivors land on Mars in a drop pod. Keep them breathing. Then build them a city.</p></div>
+<div class="start"><a class="card-start" href="download.html"><img src="img/dome-grand-960.jpg" alt="" width="160" height="92"><span><b>Download</b><span data-soon>For Windows, coming later</span></span></a>
+<nav class="menu" aria-label="Title screen"><a href="game.html">The game</a><a href="buildings.html">Buildings</a><a href="screenshots.html">Screenshots</a></nav></div></section>
 
-<!-- ═══ NAV ═══ -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#top" class="logo">⬡ ARKHIVE</a>
-    <div class="nav-links">
-      <a href="#concept">Concept</a>
-      <a href="#colonists">Colonists</a>
-      <a href="#colony">The Colony</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#follow" class="nav-cta">Follow Development</a>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">≡</button>
-  </div>
-</nav>
+<section class="crew" data-time="8" aria-label="The crew"><img src="img/crew-1920.jpg" srcset="img/crew-960.jpg 960w, img/crew-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Five colonists in white spacesuits with blue, orange, green, red and purple shoulders stand in front of the drop pod." loading=lazy><div class="crew-tabs"><button type="button" style="left:28%" aria-pressed="false" data-text="Goes wherever there is a gap: digging, hauling, building, covering a shift. You land with three.">Generalist</button><button type="button" style="left:43%" aria-pressed="true" data-text="Builds, repairs and runs the oxygen plant. When something breaks at 3 am, this is who walks out to it. You land with two.">Engineer</button><button type="button" style="left:58%" aria-pressed="false" data-text="Sows, tends and picks. One botanist looks after six planters, and an untended crop grows at a third of the pace. You land with two.">Botanist</button><button type="button" style="left:73%" aria-pressed="false" data-text="Treats the hurt and the sick in a ward you furnish yourself. You land with one, so look after them.">Medic</button><button type="button" style="left:87%" aria-pressed="false" data-text="Walks the perimeter with a rifle, runs down smugglers and brings prisoners in. None land with you: ask for one on a shuttle, or train one.">Guard</button></div></section>
+<section class="band" style="padding-top:44px"><div class="wrap"><div class="role" aria-live="polite"><h3 id="role-name">Engineer</h3><p id="role-text" class="lead muted">Builds, repairs and runs the oxygen plant. When something breaks at 3 am, this is who walks out to it. You land with two.</p></div>
+<div class="split"><div class="text"><h2>You are responsible for people, one at a time</h2>
+<p>Every colonist has a name, an age, a past, seven skills and a temperament. They get hungry, thirsty, tired and fed up, each at their own pace.</p>
+<p>They also carry their own air. A suit tank lasts about three minutes outside, so how far you build is a question of who can walk home.</p>
+<a href="game.html#colonists">More about colonists</a></div>
+<figure class="shot"><img src="img/ui-roster-1920.jpg" srcset="img/ui-roster-960.jpg 960w, img/ui-roster-1920.jpg 1920w" sizes="(max-width:820px) 100vw, 60vw" width="1920" height="1080" alt="The colonist window: Dmitri Sato, engineer, 60, with bars for hunger, hydration, rest, suit oxygen, health and morale, and a short biography." loading=lazy></figure></div></div></section>
 
-<!-- ═══ HERO ═══ -->
-<header class="hero" id="top">
-  <div class="hero-grid-bg"></div>
-  <div class="hero-scanline"></div>
-  <div class="hero-content">
-    <div class="hero-tag mono">HUMAN-PRESERVATION INITIATIVE // FILE 001 — DECLASSIFIED</div>
-    <h1 class="hero-title">ARK<span>HIVE</span></h1>
-    <p class="hero-sub mono" id="typeline">&gt; </p>
-    <p class="hero-desc">
-      A sci-fi colony survival &amp; management game where the colony begins after catastrophe —
-      and every survivor is an individual with a name, a need, a skill and a soul.
-      Not a building simulator. A <strong>living civilisation</strong>.
-    </p>
-    <div class="hero-actions">
-      <a href="#concept" class="btn btn-primary">ENTER THE ARCHIVE</a>
-      <a href="#follow" class="btn btn-ghost">FOLLOW DEVELOPMENT</a>
-    </div>
-  </div>
-  <div class="hero-scroll mono">▼ SCROLL ▼</div>
-</header>
+<section class="band rust" data-time="10.4"><div class="wrap"><div class="head"><h2>Air, water, food and power hold each other up</h2>
+<p class="lead">Greenhouses need water. Water needs power. Power needs someone well enough to repair the turbine. The game tells you what is short, why, and how long you have.</p></div>
+<figure class="shot"><img src="img/ui-build-1920.jpg" srcset="img/ui-build-960.jpg 960w, img/ui-build-1920.jpg 1920w" sizes="(max-width:1300px) 92vw, 1280px" width="1920" height="1080" alt="The game&#x27;s interface: gauges for oxygen, water, food and power along the top, alerts on the left and the build menu along the bottom." loading=lazy></figure>
+<div class="points"><div><h3>It reports its own problems</h3><p class="muted">Every building and every colonist can say why they are stuck, in plain words.</p></div>
+<div><h3>Goods are really there</h3><p class="muted">Each crate sits on a floor, rides a belt or is in someone's arms. What you see in the store is what you have.</p></div>
+<div><h3>Automate when you are ready</h3><p class="muted">Start with people carrying things. Move on to belts, splitters, drones and rovers.</p></div></div></div></section>
 
-<!-- ═══ CORE CONCEPT ═══ -->
-<section class="section" id="concept">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-num mono">01</span>
-      <h2>THE CONCEPT</h2>
-      <p class="section-sub mono">BUILD A CIVILISATION. KEEP IT ALIVE.</p>
-    </div>
+<section class="band" data-time="12"><div class="wrap"><div class="head"><h2>Lift the roof off and somebody is making lunch</h2>
+<p class="lead">Buildings arrive empty and you furnish them, slot by slot. Press H and every roof comes off, so you can watch the rooms being used.</p></div>
+<div class="rooms"><figure class="big"><img src="img/kitchen-1920.jpg" srcset="img/kitchen-960.jpg 960w, img/kitchen-1920.jpg 1920w" sizes="(max-width:820px) 100vw, 66vw" width="1920" height="1080" alt="A kitchen with its roof off. Colonists sit at the table, cook at the stove and rest in an armchair on a green chequered floor." loading=lazy><figcaption>Kitchen: a cooked meal lifts the mood and lasts longer</figcaption></figure>
+<div style="grid-column:span 2;display:grid;gap:14px" class="stack-two"><figure style="aspect-ratio:4/3"><img src="img/dome-garden-1920.jpg" srcset="img/dome-garden-960.jpg 960w, img/dome-garden-1920.jpg 1920w" sizes="40vw" width="1920" height="1080" alt="A garden inside a dome with a fountain, benches and potted plants." loading=lazy><figcaption>Dome garden</figcaption></figure>
+<figure style="aspect-ratio:4/3"><img src="img/control-room-1920.jpg" srcset="img/control-room-960.jpg 960w, img/control-room-1920.jpg 1920w" sizes="40vw" width="1920" height="1080" alt="A control room with glowing screens, three officers at their desks." loading=lazy><figcaption>Control center</figcaption></figure></div>
+<figure class="half"><img src="img/greenhouse-1920.jpg" srcset="img/greenhouse-960.jpg 960w, img/greenhouse-1920.jpg 1920w" sizes="50vw" width="1920" height="1080" alt="A greenhouse with its roof off, two storeys of crops joined by a spiral stair." loading=lazy><figcaption>Greenhouse, with a second storey going in</figcaption></figure>
+<figure class="half"><img src="img/dome-open-1920.jpg" srcset="img/dome-open-960.jpg 960w, img/dome-open-1920.jpg 1920w" sizes="50vw" width="1920" height="1080" alt="A large dome with the glass lifted, showing lawns, paths and a central spire." loading=lazy><figcaption>Large dome, glass lifted</figcaption></figure></div></div></section>
 
-    <div class="concept-lede reveal">
-      <p>
-        The colony begins with a small population and limited resources. Food. Water. Oxygen.
-        Electricity. Shelter. Medicine. As it grows, the player introduces specialised jobs,
-        production chains, research and automation.
-      </p>
-      <p class="accent">
-        But ARKHIVE is not simply a building simulator. Its defining feature is its population —
-        the player must balance the needs of the <em>individual</em> against the needs of the
-        <em>colony as a whole</em>.
-      </p>
-    </div>
+<section class="scene right" data-time="15"><img src="img/wreck-1920.jpg" srcset="img/wreck-960.jpg 960w, img/wreck-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="A rover and its crew working at the wreck of a crashed colony ship, marked by a beam of light." loading=lazy>
+<div class="glass"><h2>Something out there is still transmitting</h2><p>Signals lead to crashed ships, empty outposts and dead probes. Pick a rover, a crew and how much air to pack. They drive there, for real, across the same map you live on.</p>
+<p>When they arrive they radio home and ask: take what is loose, or cut into the hold?</p><a href="game.html#expeditions">More about expeditions</a></div></section>
 
-    <div class="pillars reveal">
-      <div class="pillar">
-        <div class="pillar-icon">⬡</div>
-        <h3>Individual Colonists</h3>
-        <p>People, not workers. Personalities, abilities and needs shape how the colony functions.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">◉</div>
-        <h3>Survival Systems</h3>
-        <p>Food, water, oxygen, electricity, health and infrastructure — all interconnected.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">⛓</div>
-        <h3>Production &amp; Automation</h3>
-        <p>Buildings with real inputs and outputs. Ever more sophisticated production chains.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">▦</div>
-        <h3>Colony Construction</h3>
-        <p>A 3D isometric settlement designed, organised and expanded by the player.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">✦</div>
-        <h3>Emergent Storytelling</h3>
-        <p>Incidents, personalities and failures create memorable stories — no scripting required.</p>
-      </div>
-    </div>
+<section class="scene right" data-time="24.4"><img src="img/raid-1920.jpg" srcset="img/raid-960.jpg 960w, img/raid-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Night. Two turrets fire over a lit perimeter wall at raiders on the other side." loading=lazy>
+<div class="glass"><h2>At night, others come for what you built</h2><p>Smugglers slip in for your best goods. Pirates land outside the base and shoot their way to the stores. From day fifteen some of them bring charges for your wall.</p>
+<p>Build turrets and floodlights, train guards, or sound the red alert and hand out rifles. Then decide what to do with the ones you catch.</p><a href="game.html#threats">More about threats and defence</a></div></section>
 
-    <div class="dilemma reveal">
-      <div class="dilemma-item mono">A power failure interrupts oxygen production.</div>
-      <div class="dilemma-item mono">A skilled engineer falls ill — infrastructure goes unmaintained.</div>
-      <div class="dilemma-item mono">Sufficient food, but not enough workers to distribute it.</div>
-      <div class="dilemma-item mono danger">Every decision has a human cost.</div>
-    </div>
-  </div>
-</section>
+<section class="band" data-time="31"><div class="wrap"><div class="split flip" style="margin-bottom:clamp(36px,5vw,72px)"><figure class="shot"><img src="img/ark-1920.jpg" srcset="img/ark-960.jpg 960w, img/ark-1920.jpg 1920w" sizes="(max-width:820px) 100vw, 60vw" width="1920" height="1080" alt="The Ark: a tall orange-ribbed tower rising from a glass garden on the Martian plain." loading=lazy></figure>
+<div class="text"><h2>From eight people to a city of a thousand</h2><p>Ten long goals mark the way. Each one unlocks a building worth building, and the last is the Ark: a tower 23 metres tall with a tree from Earth in its crown.</p><a href="buildings.html">See every building</a></div></div><ol class="goals"><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h8a2.500 2.500 0 1 1-2.500 2.500"/></svg><h3>Steady Ground</h3><span>Emergency Vault</span><p class="muted">10 sols in a row with air, water, food and power</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 0 1 0 6.300M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg><h3>Settlement</h3><span>Cantina</span><p class="muted">25 colonists</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11"/><path d="M12 13C7 13 5 10 5 5c5 0 7 3 7 8zM12 11c0-4 2-6 6-6 0 4-2 6-6 6z"/></svg><h3>Breadbasket</h3><span>Vertical Farm</span><p class="muted">5,000 food harvested</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M5.300 5.300l2.500 2.500M16.200 16.200l2.500 2.500M18.700 5.300l-2.500 2.500M7.800 16.200l-2.500 2.500"/></svg><h3>Made on Mars</h3><span>Robotics Foundry</span><p class="muted">500 parts, tools and rifles made</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 2-4 6 9zM15 11V3h5l-1.500 2L20 7h-5"/></svg><h3>Far Horizons</h3><span>Radar Station</span><p class="muted">10 expeditions home</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6zM8 12l3 3 5-6"/></svg><h3>Hold the Line</h3><span>Shield Generator</span><p class="muted">10 raids sent away with nothing</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 9-13h-6z"/></svg><h3>Power House</h3><span>Fusion Reactor</span><p class="muted">250 kW at one moment</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.500 19.500A1 1 0 0 0 5.500 21h13a1 1 0 0 0 1-1.500L14 9V3M7.500 15h9"/></svg><h3>Enlightened</h3><span>AI Core</span><p class="muted">Every research project done</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 0 1 0 6.300M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg><h3>First Hundred</h3><span>Starport</span><p class="muted">100 colonists</p></li><li><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0zM2 21h20M12 9v9M7 11l2 7M17 11l-2 7"/></svg><h3>A City on Mars</h3><span>The Ark</span><p class="muted">1,000 colonists</p></li></ol></div></section>
 
-<!-- ═══ COLONISTS ═══ -->
-<section class="section section-alt" id="colonists">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-num mono">02</span>
-      <h2>THE POPULATION</h2>
-      <p class="section-sub mono">EVERY COLONIST IS AN INDIVIDUAL</p>
-    </div>
-
-    <div class="two-col">
-      <div class="reveal">
-        <h3 class="col-title">What each colonist carries</h3>
-        <ul class="spec-list">
-          <li><span class="mono">NAME &amp; IDENTITY</span> — a biography, a past, a reason for being here</li>
-          <li><span class="mono">NEEDS</span> — hunger, hydration, rest, social interaction, recreation</li>
-          <li><span class="mono">SKILLS</span> — professional abilities that make them irreplaceable (or replaceable)</li>
-          <li><span class="mono">PERSONALITY</span> — traits that change how they behave under pressure</li>
-          <li><span class="mono">HEALTH &amp; MORALE</span> — physical condition and psychological wellbeing</li>
-          <li><span class="mono">RELATIONSHIPS</span> — friendships, conflicts, social connections</li>
-        </ul>
-
-        <h3 class="col-title">Personality traits</h3>
-        <p class="col-text">Traits create meaningful differences without drowning you in complexity:</p>
-        <div class="trait-grid" id="traitGrid">
-          <span class="trait">HARDWORKING</span><span class="trait">LAZY</span>
-          <span class="trait">SOCIABLE</span><span class="trait">INTROVERTED</span>
-          <span class="trait">RESILIENT</span><span class="trait">ANXIOUS</span>
-          <span class="trait">CURIOUS</span><span class="trait">FRUGAL</span>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <div class="terminal">
-          <div class="terminal-bar mono"><span class="dot"></span><span class="dot"></span><span class="dot"></span> COLONIST RECORD</div>
-          <div class="terminal-body mono" id="colonistTerminal">
-            <div class="t-line">&gt; ARCHIVE QUERY: RANDOM COLONIST_</div>
-          </div>
-          <button class="btn btn-ghost btn-small" id="rollColonist">↻ QUERY ANOTHER COLONIST</button>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="col-title reveal">Initial professions</h3>
-    <div class="jobs-grid reveal">
-      <div class="job"><h4>ENGINEER</h4><p>Construction, infrastructure &amp; structural repair</p></div>
-      <div class="job"><h4>TECHNICIAN</h4><p>Power systems, machinery &amp; equipment maintenance</p></div>
-      <div class="job"><h4>BOTANIST</h4><p>Crop production &amp; hydroponics management</p></div>
-      <div class="job"><h4>MEDIC</h4><p>Injuries, illnesses &amp; medical emergencies</p></div>
-      <div class="job"><h4>SCIENTIST</h4><p>Research, discovery &amp; technological development</p></div>
-      <div class="job"><h4>LOGISTICS</h4><p>Transporting resources &amp; supplying buildings</p></div>
-      <div class="job"><h4>GENERALIST</h4><p>The flexible workforce — whatever the colony needs</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ THE COLONY ═══ -->
-<section class="section" id="colony">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-num mono">03</span>
-      <h2>THE COLONY</h2>
-      <p class="section-sub mono">INTERCONNECTED SYSTEMS. FRAGILE BALANCE.</p>
-    </div>
-
-    <div class="loop-strip reveal">
-      <div class="loop-stage mono"><b>01</b>OBSERVE</div><span class="loop-arrow">→</span>
-      <div class="loop-stage mono"><b>02</b>DECIDE</div><span class="loop-arrow">→</span>
-      <div class="loop-stage mono"><b>03</b>BUILD</div><span class="loop-arrow">→</span>
-      <div class="loop-stage mono"><b>04</b>PRODUCE</div><span class="loop-arrow">→</span>
-      <div class="loop-stage mono"><b>05</b>SURVIVE</div>
-    </div>
-
-    <div class="three-col">
-      <div class="sys-card reveal">
-        <h3 class="col-title">LIFE SUPPORT</h3>
-        <p class="col-text">Oxygen, water, food. Shortages escalate fast — a water crisis can become catastrophic within sols.</p>
-      </div>
-      <div class="sys-card reveal">
-        <h3 class="col-title">ENERGY</h3>
-        <p class="col-text">Electricity and fuel. Every generator failure ripples through every other system.</p>
-      </div>
-      <div class="sys-card reveal">
-        <h3 class="col-title">RAW MATERIALS</h3>
-        <p class="col-text">Scrap, ore, polymers, biomass. The stock that feeds construction and production chains.</p>
-      </div>
-    </div>
-
-    <h3 class="col-title reveal">Emergency incidents</h3>
-    <div class="table-wrap reveal">
-      <table class="incidents">
-        <thead><tr><th>INCIDENT</th><th>CAUSE</th><th>RESPONSE</th></tr></thead>
-        <tbody>
-          <tr><td class="mono">POWER FAILURE</td><td>Generator malfunction or overload</td><td>Repair, shed load, ration batteries</td></tr>
-          <tr><td class="mono">OXYGEN LEAK</td><td>Infrastructure damage</td><td>Isolate the area and repair</td></tr>
-          <tr><td class="mono">CROP FAILURE</td><td>Insufficient resources or equipment failure</td><td>Restore production, draw on stores</td></tr>
-          <tr><td class="mono">ILLNESS OUTBREAK</td><td>Poor sanitation or contagion</td><td>Treat patients, improve sanitation</td></tr>
-          <tr><td class="mono">EQUIPMENT BREAKDOWN</td><td>Wear and neglect</td><td>Assign technicians, provide parts</td></tr>
-          <tr><td class="mono">RESOURCE SHORTAGE</td><td>Consumption exceeds production</td><td>Increase output or reduce demand</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="premise reveal">
-      <p class="mono premise-label">// SETTING</p>
-      <p>
-        The ARKHIVE is a human-preservation initiative designed to safeguard humanity, its knowledge
-        and its technology. The colony begins after a catastrophe — and the exact history of that disaster
-        is discovered by the player through recovered documents, research, colonist biographies, exploration
-        missions and archive entries. The ARKHIVE itself becomes a character: humanity's attempt to preserve itself.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ ROADMAP ═══ -->
-<section class="section section-alt" id="roadmap">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-num mono">04</span>
-      <h2>DEVELOPMENT ROADMAP</h2>
-      <p class="section-sub mono">SYSTEMS FIRST. LAYERS, NOT SIMULTANEITY.</p>
-    </div>
-
-    <div class="timeline">
-      <div class="phase reveal">
-        <div class="phase-node"></div>
-        <div class="phase-body">
-          <span class="phase-tag mono">PHASE 0</span>
-          <h3>Pre-production</h3>
-          <p>Concept finalised, MVP feature list defined, engine selected, simulation architecture established.</p>
-          <span class="phase-milestone mono">▸ MILESTONE: DEVELOPMENT SPECIFICATION &amp; TECHNICAL FOUNDATION</span>
-        </div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-node"></div>
-        <div class="phase-body">
-          <span class="phase-tag mono">PHASE 1</span>
-          <h3>Greybox Prototype</h3>
-          <p>Isometric camera, grid terrain, building placement, colonist movement, pause &amp; speed controls.</p>
-          <span class="phase-milestone mono">▸ MILESTONE: FUNCTIONAL MAP WITH MOVABLE COLONISTS</span>
-        </div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-node"></div>
-        <div class="phase-body">
-          <span class="phase-tag mono">PHASE 2</span>
-          <h3>Survival Simulation</h3>
-          <p>Needs, food, water, oxygen, electricity, health, shortage warnings.</p>
-          <span class="phase-milestone mono">▸ MILESTONE: COLONISTS CAN SURVIVE — OR DIE</span>
-        </div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-node"></div>
-        <div class="phase-body">
-          <span class="phase-tag mono">PHASE 3</span>
-          <h3>Jobs &amp; Production</h3>
-          <p>Professions, skills, staffing limits, hauling, production recipes, building operating states.</p>
-          <span class="phase-milestone mono">▸ MILESTONE: COLONISTS WORK INDEPENDENTLY</span>
-        </div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-node"></div>
-        <div class="phase-body">
-          <span class="phase-tag mono">PHASE 4</span>
-          <h3>Vertical Slice</h3>
-          <p>One compact map, 8–12 colonists, 8–10 building types, a meaningful crisis. ~20–30 minutes of polished play.</p>
-          <span class="phase-milestone mono">▸ MILESTONE: THE GAME, DEMONSTRATED</span>
-        </div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-node"></div>
-        <div class="phase-body">
-          <span class="phase-tag mono">PHASE 5–6</span>
-          <h3>Alpha &amp; Beta</h3>
-          <p>Personality traits, morale, research, save/load, balance, performance, tutorials, bug fixing.</p>
-          <span class="phase-milestone mono">▸ MILESTONE: FEATURE-COMPLETE, STABLE, PLAYABLE END-TO-END</span>
-        </div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-node final"></div>
-        <div class="phase-body">
-          <span class="phase-tag mono">PHASE 7</span>
-          <h3>Release</h3>
-          <p>Final QA, store page, trailer, release build. Post-release support and patching.</p>
-          <span class="phase-milestone mono">▸ MILESTONE: ARKHIVE IS READY</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOLLOW / FOOTER ═══ -->
-<section class="section follow" id="follow">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-num mono">05</span>
-      <h2>FOLLOW THE ARCHIVE</h2>
-      <p class="section-sub mono">THE COLONY IS NOT YET BUILT. IT WILL BE.</p>
-    </div>
-    <div class="follow-links reveal">
-      <a class="follow-card" href="https://github.com/" target="_blank" rel="noopener">
-        <span class="follow-icon">⌥</span>
-        <h3>GITHUB</h3>
-        <p>Follow development and project updates</p>
-      </a>
-      <a class="follow-card" href="#" id="newsletterLink">
-        <span class="follow-icon">✉</span>
-        <h3>DEV LOG</h3>
-        <p>Development journal — coming soon</p>
-      </a>
-      <a class="follow-card" href="#top">
-        <span class="follow-icon">◈</span>
-        <h3>PRESS KIT</h3>
-        <p>Assets and media — coming soon</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="mono">ARKHIVE — GAME DESIGN DOCUMENT v1.0</div>
-    <div class="mono footer-dim">BUILD A CIVILISATION. KEEP IT ALIVE.</div>
-    <div class="mono footer-dim">© 2026 ARKHIVE — <a href="https://arkhive.cc">arkhive.cc</a></div>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+<section class="band rust"><div class="wrap"><dl class="facts"><div><dt>57</dt><dd>buildings, plus walls, belts, pipes and roads</dd></div><div><dt>22</dt><dd>research projects in seven lines</dd></div>
+<div><dt>5</dt><dd>kinds of country, each from a map number you can share</dd></div><div><dt>6 min</dt><dd>for one sol, sunrise to sunrise</dd></div></dl></div></section>
+<section class="band sand last"><div class="wrap"><h2>Eight people are waiting in a drop pod</h2>
+<p class="lead">ARKHIVE is in development for Windows. The download will be on this site when it is ready.</p>
+<div class="btns"><a class="btn" href="download.html">Go to the download page</a></div></div></section>
+</main>
+<footer><a class="brand" href="./">ARKHIVE</a><nav aria-label="Footer"><a href="game.html">The game</a><a href="buildings.html">Buildings</a><a href="screenshots.html">Screenshots</a><a href="download.html">Download</a></nav>
+<p>© 2026 ARKHIVE. Every picture on this site was taken in the game, in development version 0.9. Numbers may change before release.</p></footer>
+<script src="release.js"></script><script src="site.js"></script>
 </body>
 </html>
