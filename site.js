@@ -53,7 +53,6 @@
     if (b) {
       b.href = r.url; b.removeAttribute('aria-disabled'); b.removeAttribute('role'); b.textContent = 'Download for Windows';
       $('#get-title').textContent = 'ARKHIVE ' + r.version;
-      $('#get-text').textContent = 'The full game for Windows, as a zip file.';
       const rows = [['Version', r.version], ['Size', r.size], ['Released', r.date], ['SHA-256', r.sha256]].filter(x => x[1]);
       $('#get-facts').replaceChildren(...rows.flatMap(([k, v]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = k; d.textContent = v; return [t, d]; }));
     }
