@@ -48,19 +48,22 @@
   // Download page and the card on the title screen
   const r = window.ARKHIVE_RELEASE;
   if (r && r.available && /^https:\/\//.test(r.url)) {
-    $$('[data-soon]').forEach(e => e.textContent = 'Version ' + r.version + ' for Windows');
+    const lin = r.linux && /^https:\/\//.test(r.linux.url) ? r.linux : null;
+    $$('[data-soon]').forEach(e => e.textContent = 'Version ' + r.version + ' for Windows' + (lin ? ' and Linux' : ''));
     const b = $('#get');
     if (b) {
       b.href = r.url; b.removeAttribute('aria-disabled'); b.removeAttribute('role'); b.textContent = 'Download for Windows';
+      const l = $('#get-linux');
+      if (lin) l.href = lin.url; else l.hidden = $('#linux-note').hidden = true;
       $('#get-title').textContent = 'ARKHIVE ' + r.version;
-      const rows = [['Version', r.version], ['Size', r.size], ['Released', r.date], ['SHA-256', r.sha256]].filter(x => x[1]);
+      const rows = [['Version', r.version], ['Size', lin ? r.size + ' for Windows, ' + lin.size + ' for Linux' : r.size], ['Released', r.date], [lin ? 'SHA-256, Windows' : 'SHA-256', r.sha256], ['SHA-256, Linux', lin && lin.sha256]].filter(x => x[1]);
       $('#get-facts').replaceChildren(...rows.flatMap(([k, v]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = k; d.textContent = v; return [t, d]; }));
-      // Downloads: GitHub's own count of the zips, all versions together. Left out if GitHub can't be reached.
+      // Downloads: GitHub's own count of the packed games, all versions and systems together. Left out if GitHub can't be reached.
       const repo = r.url.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/releases\//);
       if (repo) fetch('https://api.github.com/repos/' + repo[1] + '/releases?per_page=100')
         .then(x => x.ok ? x.json() : Promise.reject())
         .then(list => {
-          const n = list.flatMap(v => v.assets).filter(f => /\.zip$/i.test(f.name)).reduce((sum, f) => sum + f.download_count, 0);
+          const n = list.flatMap(v => v.assets).filter(f => /\.(zip|tar\.gz)$/i.test(f.name)).reduce((sum, f) => sum + f.download_count, 0);
           if (!n) return;
           const t = document.createElement('dt'), d = document.createElement('dd');
           t.textContent = 'Downloads'; d.textContent = n.toLocaleString('en-GB'); d.id = 'get-count';
