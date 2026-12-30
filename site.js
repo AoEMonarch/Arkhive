@@ -54,7 +54,7 @@
     if (b) {
       b.href = r.url; b.removeAttribute('aria-disabled'); b.removeAttribute('role'); b.textContent = 'Download for Windows';
       const l = $('#get-linux');
-      if (lin) l.href = lin.url; else l.hidden = $('#linux-note').hidden = true;
+      if (lin) l.href = lin.url; else l.hidden = true;
       $('#get-title').textContent = 'ARKHIVE ' + r.version;
       const rows = [['Version', r.version], ['Size', lin ? r.size + ' for Windows, ' + lin.size + ' for Linux' : r.size], ['Released', r.date], [lin ? 'SHA-256, Windows' : 'SHA-256', r.sha256], ['SHA-256, Linux', lin && lin.sha256]].filter(x => x[1]);
       $('#get-facts').replaceChildren(...rows.flatMap(([k, v]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = k; d.textContent = v; return [t, d]; }));
